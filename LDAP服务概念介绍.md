@@ -23,7 +23,7 @@ LDAP是轻量目录访问协议(Lightweight Directory Access Protocol)的缩写�
 
 ### 3. LDAP组织数据的方式
 
-![1551668767675](LDAP服务概念介绍.assets\1551668767675.png)
+![1551668767675](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP服务概念介绍.assets/1551668767675.png)
 
 我们知道，像MySQL数据库，数据都是按记录一条条记录存在表中。而LDAP数据库，是树结构的，数据存储在叶子节点上的，这点就类似于操作系统中的文件夹概念，所以数据存储方式如上图所示。
 
@@ -64,7 +64,7 @@ LDAP是轻量目录访问协议(Lightweight Directory Access Protocol)的缩写�
 
 在这里对象的作用是当做属性的集合，并且定义这些属性的组合规则。
 
-![1551690052569](LDAP服务概念介绍.assets\1551690052569.png)
+![1551690052569](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP服务概念介绍.assets/1551690052569.png)
 
 LDAP预想了很多人员组织机构中常见的对象，并将其封装成对象类。比如人员（person）含有姓（sn）、名（cn）、电话(telephoneNumber)、密码(userPassword)等属性，单位职工(organizationalPerson)是人员(person)的继承类，除了上述属性之外还含有职务（title）、邮政编码（postalCode）、通信地址(postalAddress)等属性。
 
@@ -78,7 +78,7 @@ LDAP预想了很多人员组织机构中常见的对象，并将其封装成对�
 
 对象类（ObjectClass）、属性类型（AttributeType）、语法（Syntax）分别约定了条目、属性、值，他们之间的关系如下图所示。所以这些构成了模式(Schema)——对象类的集合。条目数据在写入时通常需要接受模式检查，它确保了目录中所有的条目数据结构都是一致的。
 
-![1551690657449](LDAP服务概念介绍.assets\1551690657449.png)
+![1551690657449](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP服务概念介绍.assets/1551690657449.png)
 
 #### 4.5 LDIF 
 
