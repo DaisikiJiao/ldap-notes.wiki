@@ -29,13 +29,13 @@ Apache DS中索引存放在Server中的
 
 目录中，每个分区都有独立的索引目录
 
-![1550560684980](LDAP进阶.assets/1550560684980.png)
+![1550560684980](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1550560684980.png)
 
 ### 1.3 Apache DS中索引使用方式
 
 要在Apache DS中使用索引，首先需要将需要设置为索引的属性添加至该分区的对应索引目录下
 
-![1550560845120](LDAP进阶.assets/1550560845120.png)
+![1550560845120](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1550560845120.png)
 
 需要添加的ObjectClass为ads-index类型，Apache DS定义了一些基于ads-index的子类，因为可能有不同类型的索引（JDBM、Orcale…）
 
@@ -60,13 +60,13 @@ Apache DS中索引存放在Server中的
 
 同时需要在Schema Editor中定义Attribute时，根据需要选择索引的对应的Matching Rules。
 
-![1550543149366](LDAP进阶.assets/1550543149366.png)
+![1550543149366](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1550543149366.png)
 
 ### 1.4 OpenLDAP中索引结构
 
 OpenLDAP存放在Server中的`olcDatabase={1}db,cn=config`对象的olcDbIndex属性中
 
-![1551172409914](LDAP进阶.assets/1551172409914.png)
+![1551172409914](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1551172409914.png)
 
 ### 1.5 OpenLDAP中索引使用方式
 
@@ -74,11 +74,11 @@ OpenLDAP存放在Server中的`olcDatabase={1}db,cn=config`对象的olcDbIndex属
 
 通过工具找到对应`olcDatabase={1}db,cn=config`对象，添加一个olcDbIndex属性
 
-![1551235237484](LDAP进阶.assets/1551235237484.png)
+![1551235237484](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1551235237484.png)
 
 并将属性设置值为`serviceId eq`，其中空格后的`eq`为索引所使用的匹配规则，若需要同时使用其他的匹配规则，则用逗号隔开
 
-![1551235438281](LDAP进阶.assets/1551235438281.png)
+![1551235438281](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1551235438281.png)
 
 ### 1.6 常用的Attribute类型与Matching Rules
 
@@ -134,7 +134,7 @@ Apache DS中定义的Schema存放在Server中的
 
 `cn=Schema名称,ou=schema`目录中，目录存放了Apache DS中所有定义的Schema，每个Schema目录中包含以下ou。
 
-![1550648539520](LDAP进阶.assets/1550648539520.png)
+![1550648539520](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1550648539520.png)
 
 ​										各个ou目录描述如下表
 
@@ -154,7 +154,7 @@ Apache DS中定义的Schema存放在Server中的
 
 其中常用的有attributeTypes，objectClass，分别对应该Schema中定义的属性，类。
 
-![1550649145941](LDAP进阶.assets/1550649145941.png)
+![1550649145941](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1550649145941.png)
 
 attributeType和objectClasses目录中，目录对象结构分别为metaAttributeType，metaObjectClass，分别描述的是属性信息以及对象信息。
 
@@ -175,7 +175,7 @@ attributeType和objectClasses目录中，目录对象结构分别为metaAttribut
 
 查看官方JavaDoc，寻找到一些能够操作Schema的对象类型，包括Schema对象、Attribute对象和ObjectClass等对象，以及对应的registries
 
-![1550731616001](LDAP进阶.assets/1550731616001.png)
+![1550731616001](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1550731616001.png)
 
 其中`org.apache.directory.api.ldap.schema.manager.impl`包含了一个`DefaultSchemaManager`类，通过该类可以处理所有Schema操作（添加，删除，修改）。
 
@@ -193,21 +193,21 @@ Apache DS不支持动态扩展Schema，要实现对Schema的扩展必须定义�
 
 - 在2.4版本后支持修改Schema，但是并不能通过命令直接删除Schema
 
-![1550800196209](LDAP进阶.assets/1550800196209.png)
+![1550800196209](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1550800196209.png)
 
 - OpenLDAP支持动态目录服务
 
-![1550800613563](LDAP进阶.assets/1550800613563.png)
+![1550800613563](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1550800613563.png)
 
 - 在2.4以前的版本中，OpenLDAP 使用 slapd.conf 配置文件来进行服务器的配置，而2.4开始则使用 slapd.d 目录保存细分后的各种配置，这一点需要注意，其数据存储位置即目录 /etc/openldap/slapd.d 。尽管该系统的数据文件是透明格式的，还是建议使用 ldapadd, ldapdelete, ldapmodify 等命令来修改而不是直接编辑。
 
-![1550822348671](LDAP进阶.assets/1550822348671.png)
+![1550822348671](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1550822348671.png)
 
 ### 4.2 OpenLDAP的目录结构
 
 OpenLDAP包含两个database，一个是用户存放数据的database，默认名为bdb（以Berkeley DBBDB作为后端数据库时），另一个是存放OpenLDAP配置的database，名为config，每个database都有各自的目录
 
-![1551237114332](LDAP进阶.assets/1551237114332.png)
+![1551237114332](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1551237114332.png)
 
 首先需要讲一下OpenLDAP的配置，因为OpenLDAP在启动时是根据配置来建立目录结构的。
 
@@ -215,7 +215,7 @@ OpenLDAP包含两个database，一个是用户存放数据的database，默认�
 
 2.3版本中Directory服务器配置文件在安装目录下的slapd.conf文件，决定了启动时加载哪些Schema，定义登录的用户名密码，或用户登录后所能看到的database根目录等等选项
 
-![1550826631736](LDAP进阶.assets/1550826631736.png)
+![1550826631736](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1550826631736.png)
 
 2.4版本之后，在`./slapd.d`目录中以目录形式存放配置，并且**支持动态修改配置**，但保留了之前版本中的slapd.conf文件，2.4中可在服务端安装目录中通过命令
 
@@ -225,13 +225,13 @@ slaptest -f slapd.conf -F slapd.d
 
 将slapd.conf转换2.4对应的`./slapd.d`目录，目录结构如下所示：
 
-![1551064140106](LDAP进阶.assets/1551064140106.png)
+![1551064140106](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1551064140106.png)
 
 ------
 
 使用Apache DS Studio连接OpenLDAP服务成功，使用Apache Directory API创建目录成功，并且创建速度比Apache DS服务快了至少50%，但是并未直接从Apache DS Studio中看到OpenLDAP的配置目录和Schema目录。
 
-![1550827701955](LDAP进阶.assets/1550827701955.png)
+![1550827701955](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1550827701955.png)
 
 需要访问config database下的`cn=config`目录，要先停止服务，并且编辑slapd.conf文件，添加以下内容：
 
@@ -252,17 +252,17 @@ rootpw config
 
 但是在Apache Directory Studio连接OpenLDAP时无法同时显示多个根目录，所以只能在配置连接时，选择BaseDN为`cn=config`
 
-![1551248731141](LDAP进阶.assets/1551248731141.png)
+![1551248731141](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1551248731141.png)
 
 重新连接后正常显示`cn=config`目录
 
-![1551247115572](LDAP进阶.assets/1551247115572.png)
+![1551247115572](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1551247115572.png)
 
 ### 4.3 OpenLDAP动态扩展Schema的方式
 
 首先需要添加自定义的Schema，可以使用Apache Directory Studio的Schema Editor编辑好自定义的Attribute和ObjectClass，并导出为OpenLDAP格式的.schema文件。
 
-![1551255189438](LDAP进阶.assets/1551255189438.png)
+![1551255189438](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1551255189438.png)
 
 将导出后的.schema文件放入到OpenLDAP安装目录的`./schema`文件夹中，并在安装目录下的slapd.conf文件中添加
 
@@ -276,11 +276,11 @@ include		./schema/文件名.schema
 slaptest -f slapd.conf -F slapd.d
 ```
 
-![1551255938865](LDAP进阶.assets/1551255938865.png)
+![1551255938865](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1551255938865.png)
 
 自定义Schema添加后，重新启动OpenLDAP服务，将会在cn=schema,cn=config中看到添加后的Schema，对象类型为olcSchemaConfig。
 
-![1551256310003](LDAP进阶.assets/1551256310003.png)
+![1551256310003](https://raw.githubusercontent.com/DaisikiJiao/ldap-notes/master/LDAP进阶.assets/1551256310003.png)
 
 新增或修改一条olcAttributeTypes属性，即可完成对属性的扩展或修改，其中olcAttributeTypes属性值按照如下格式填写
 
